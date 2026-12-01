@@ -51,3 +51,13 @@ chmod +x clean-mac.sh
 # Executar sem confirmações interativas
 ./clean-mac.sh --yes
 ```
+
+## App Desktop (.dmg) no macOS Sequoia
+
+O app é distribuído com assinatura *ad-hoc* (sem certificado Apple Developer). No primeiro acesso no macOS Sequoia, caso o Gatekeeper bloqueie a abertura:
+
+```bash
+xattr -cr "/Applications/Clean Mac.app"
+```
+
+Ou acesse **Ajustes do Sistema → Privacidade e Segurança** e clique em **Abrir Mesmo Assim**.
