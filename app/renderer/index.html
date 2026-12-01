@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clean Mac</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="titlebar">
+    <h1>Clean Mac</h1>
+    <span class="badge">v1.0.0</span>
+  </header>
+
+  <main class="container">
+    <section class="modules-bar">
+      <button class="btn active" data-module="all">Tudo</button>
+      <button class="btn" data-module="node">Node.js</button>
+      <button class="btn" data-module="ai">Caches de IAs</button>
+      <button class="btn" data-module="docker">Docker</button>
+      <button class="btn" data-module="devtools">DevTools</button>
+      <button class="btn" data-module="system">Sistema & Apps</button>
+    </section>
+
+    <section class="actions-bar">
+      <button class="btn danger" id="cleanBtn" disabled>Limpar Selecionados</button>
+      <button class="btn" id="toggleAllBtn" disabled>Marcar Todos</button>
+      <label class="checkbox-label">
+        <input type="checkbox" id="aggressiveCheck" />
+        Modo agressivo (Docker: imagens sem container ativo)
+      </label>
+    </section>
+
+    <section class="summary-cards" id="summaryCards" hidden>
+      <div class="card">
+        <span class="card-label">Antes</span>
+        <strong id="spaceBefore">—</strong>
+      </div>
+      <div class="card highlight">
+        <span class="card-label">Recuperado</span>
+        <strong id="spaceReclaimed">—</strong>
+      </div>
+      <div class="card">
+        <span class="card-label">Disponível</span>
+        <strong id="spaceAfter">—</strong>
+      </div>
+    </section>
+
+    <section class="status-bar" id="statusBar">
+      Iniciando análise automática...
+    </section>
+
+    <section class="checklist-panel" id="checklistPanel" hidden></section>
+
+    <section class="output-panel">
+      <pre id="outputLog">Executando análise...</pre>
+    </section>
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

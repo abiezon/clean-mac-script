@@ -1,0 +1,49 @@
+{
+  "name": "clean-mac-app",
+  "version": "1.0.0",
+  "description": "Interface desktop macOS para o clean-mac-script",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.abiezon.cleanmac",
+    "productName": "Clean Mac",
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["arm64", "x64"]
+        }
+      ],
+      "identity": null
+    },
+    "extraResources": [
+      {
+        "from": "../clean-mac.sh",
+        "to": "scripts/clean-mac.sh"
+      },
+      {
+        "from": "../VERSION",
+        "to": "scripts/VERSION"
+      },
+      {
+        "from": "../lib",
+        "to": "scripts/lib"
+      },
+      {
+        "from": "../modules",
+        "to": "scripts/modules"
+      }
+    ]
+  }
+}
