@@ -61,3 +61,7 @@ xattr -cr "/Applications/Clean Mac.app"
 ```
 
 Ou acesse **Ajustes do Sistema → Privacidade e Segurança** e clique em **Abrir Mesmo Assim**.
+
+## Licença
+
+Distribuído sob a licença MIT. Veja [LICENSE](LICENSE).
