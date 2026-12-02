@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- O painel *Sobre o Clean Mac* passa a mostrar a versão, o desenvolvedor, o repositório no GitHub, a licença e os créditos. O novo item *Procurar Atualizações…* do menu avisa quando há uma versão mais nova publicada no GitHub e abre a página dela para download.
+
 ## [1.0.1] - 2026-12-02
 
 ### Added
