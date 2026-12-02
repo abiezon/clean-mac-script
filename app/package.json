@@ -1,7 +1,7 @@
 {
   "name": "clean-mac-app",
   "productName": "Clean Mac",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Interface desktop macOS para o clean-mac-script",
   "author": "abiezon (https://github.com/abiezon)",
   "homepage": "https://github.com/abiezon",
