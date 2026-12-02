@@ -54,6 +54,8 @@ chmod +x clean-mac.sh
 
 ## App Desktop (.dmg) no macOS Sequoia
 
+Os instaladores estão nas [releases](https://github.com/abiezon/clean-mac-script/releases) e na pasta [`installers/`](installers/) (via Git LFS): `-arm64` para Apple Silicon e sem sufixo para Intel.
+
 O app é distribuído com assinatura *ad-hoc* (sem certificado Apple Developer). No primeiro acesso no macOS Sequoia, caso o Gatekeeper bloqueie a abertura:
 
 ```bash
