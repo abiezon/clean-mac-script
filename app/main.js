@@ -1,7 +1,8 @@
-const { app, BrowserWindow, ipcMain } = require('electron');
+const { app, BrowserWindow, Menu, dialog, ipcMain, net, shell } = require('electron');
 const path = require('path');
 const { spawn } = require('child_process');
 const { buildAboutPanelOptions } = require('./about-panel');
+const { RELEASES_API_URL, findNewerRelease, releasePageUrl } = require('./update-check');
 
 const ALLOWED_MODULES = new Set(['node', 'ai', 'docker', 'devtools', 'system']);
 
@@ -28,6 +29,85 @@ function createWindow() {
   });
 
   win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
+}
+
+function showMessage(options) {
+  const parent = BrowserWindow.getFocusedWindow();
+  return parent ? dialog.showMessageBox(parent, options) : dialog.showMessageBox(options);
+}
+
+async function checkForUpdates() {
+  const installedVersion = app.getVersion();
+  let newerRelease;
+  try {
+    const response = await net.fetch(RELEASES_API_URL, {
+      headers: { Accept: 'application/vnd.github+json' },
+    });
+    if (!response.ok) {
+      throw new Error(`GitHub respondeu ${response.status}`);
+    }
+    newerRelease = findNewerRelease(await response.json(), installedVersion);
+  } catch (err) {
+    await showMessage({
+      type: 'error',
+      message: 'Não foi possível procurar atualizações',
+      detail: `Verifique sua conexão e tente novamente.\n\n${err.message}`,
+    });
+    return;
+  }
+
+  if (!newerRelease) {
+    await showMessage({
+      type: 'info',
+      message: `Você está na versão mais recente (${installedVersion})`,
+    });
+    return;
+  }
+
+  const { response: clickedButton } = await showMessage({
+    type: 'info',
+    message: `Nova versão disponível: ${newerRelease.version}`,
+    detail: `Você está na versão ${installedVersion}.`,
+    buttons: ['Abrir página da versão', 'Agora não'],
+    defaultId: 0,
+    cancelId: 1,
+  });
+  if (clickedButton === 0) {
+    await shell.openExternal(releasePageUrl(newerRelease.tag));
+  }
+}
+
+function buildApplicationMenu() {
+  return Menu.buildFromTemplate([
+    {
+      label: app.name,
+      submenu: [
+        { role: 'about' },
+        {
+          label: 'Procurar Atualizações…',
+          click: () =>
+            checkForUpdates().catch((err) =>
+              showMessage({
+                type: 'error',
+                message: 'Não foi possível procurar atualizações',
+                detail: err.message,
+              }),
+            ),
+        },
+        { type: 'separator' },
+        { role: 'services' },
+        { type: 'separator' },
+        { role: 'hide' },
+        { role: 'hideOthers' },
+        { role: 'unhide' },
+        { type: 'separator' },
+        { role: 'quit' },
+      ],
+    },
+    { role: 'editMenu' },
+    { role: 'viewMenu' },
+    { role: 'windowMenu' },
+  ]);
 }
 
 ipcMain.handle('analyze-module', async (_event, moduleName) => {
@@ -177,6 +257,7 @@ app.whenReady().then(() => {
     electronVersion: process.versions.electron,
     chromeVersion: process.versions.chrome,
   }));
+  Menu.setApplicationMenu(buildApplicationMenu());
   createWindow();
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
