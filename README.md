@@ -64,6 +64,49 @@ xattr -cr "/Applications/Clean Mac.app"
 
 Ou acesse **Ajustes do Sistema → Privacidade e Segurança** e clique em **Abrir Mesmo Assim**.
 
+## Compilar o app pelo terminal
+
+Requisitos: macOS 11 ou mais novo, [Node.js](https://nodejs.org/) 22 (com `npm`) e as ferramentas de linha de comando do Xcode, que trazem o `codesign`:
+
+```bash
+xcode-select --install
+```
+
+1. Clone o repositório. A variável evita baixar os instaladores da pasta `installers/`, que não são necessários para compilar:
+
+   ```bash
+   GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/abiezon/clean-mac-script.git
+   cd clean-mac-script/app
+   ```
+
+2. Instale as dependências:
+
+   ```bash
+   npm ci
+   ```
+
+3. Para rodar o app sem gerar instalador:
+
+   ```bash
+   npm start
+   ```
+
+4. Para gerar os `.dmg` de Apple Silicon e Intel:
+
+   ```bash
+   npm run dist
+   ```
+
+   Para gerar só o da sua arquitetura, use `npx electron-builder --mac dmg --arm64` (Apple Silicon) ou `npx electron-builder --mac dmg --x64` (Intel).
+
+Os instaladores ficam em `app/dist/`: `Clean Mac-<versão>-arm64.dmg` para Apple Silicon e `Clean Mac-<versão>.dmg` para Intel. Para conferir a assinatura dos apps gerados, rode na raiz do repositório:
+
+```bash
+bash tests/test_app_signing.sh
+```
+
+Um app compilado na própria máquina não recebe a quarentena do macOS, então abre sem passar pela liberação do Gatekeeper.
+
 ## Licença
 
 Distribuído sob a licença MIT. Veja [LICENSE](LICENSE).
