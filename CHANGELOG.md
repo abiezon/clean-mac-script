@@ -8,4 +8,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Fixed
 
-- O app instalado pelo `.dmg` para Mac Intel deixa de ser recusado com "O App não pode ser aberto" e passa a poder ser liberado em Privacidade e Segurança, como na versão Apple Silicon.
+- O app do `.dmg` para Mac Intel passa a sair assinado, como o de Apple Silicon. Em Macs que recebem o instalador por download ou mensagem, o macOS ainda pode bloquear a abertura, porque o app não é notarizado pela Apple.
