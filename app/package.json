@@ -1,5 +1,6 @@
 {
   "name": "clean-mac-app",
+  "productName": "Clean Mac",
   "version": "1.0.1",
   "description": "Interface desktop macOS para o clean-mac-script",
   "author": "abiezon (https://github.com/abiezon)",
@@ -20,6 +21,10 @@
     "directories": {
       "output": "dist"
     },
+    "files": [
+      "**/*",
+      "!test{,/**}"
+    ],
     "afterPack": "./scripts/afterPack.js",
     "mac": {
       "category": "public.app-category.utilities",

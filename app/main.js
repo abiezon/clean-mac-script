@@ -1,6 +1,7 @@
 const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
 const { spawn } = require('child_process');
+const { buildAboutPanelOptions } = require('./about-panel');
 
 const ALLOWED_MODULES = new Set(['node', 'ai', 'docker', 'devtools', 'system']);
 
@@ -167,6 +168,15 @@ ipcMain.handle('run-cleanup', async (event, { moduleName, aggressive }) => {
 });
 
 app.whenReady().then(() => {
+  const { description, license } = require('./package.json');
+  app.setAboutPanelOptions(buildAboutPanelOptions({
+    name: app.getName(),
+    version: app.getVersion(),
+    description,
+    license,
+    electronVersion: process.versions.electron,
+    chromeVersion: process.versions.chrome,
+  }));
   createWindow();
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
